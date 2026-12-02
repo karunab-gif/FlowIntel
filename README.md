@@ -251,6 +251,7 @@ FlowIntel/
 ├── pyproject.toml
 ├── uv.lock
 ├── LICENSE
+├── AGENTS.md
 └── README.md
 ```
 
