@@ -1,0 +1,44 @@
+
+name: FlowIntel CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Install project dependencies
+        run: uv sync --locked
+
+      - name: Check code quality
+        run: uv run ruff check .
+
+      - name: Check code formatting
+        run: uv run ruff format --check .
+
+      - name: Run automated tests
+        run: uv run pytest -v
+
+      - name: Verify CLI installation
+        run: uv run flowintel --help
+
+      - name: Verify sample workflow
+        run: uv run flowintel validate data/sample_workflow.csv
