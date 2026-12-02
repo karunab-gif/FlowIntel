@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-flowintel = "flowintel:main"
+flowintel = "flowintel.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
