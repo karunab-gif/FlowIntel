@@ -252,6 +252,7 @@ FlowIntel/
 ├── uv.lock
 ├── LICENSE
 ├── AGENTS.md
+├── AI_USAGE.md
 └── README.md
 ```
 
